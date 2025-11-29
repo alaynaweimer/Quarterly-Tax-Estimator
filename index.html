@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quarterly Tax Estimator | Ignite Positive Changes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Ignite Positive Changes Brand Colors */
+            --ignite-red: #cf462e;
+            --ignite-yellow: #ffcd1d;
+            --ignite-navy: #35575f;
+            --ignite-sage: #728b8f;
+            --ignite-orange: #faa22b;
+            --ignite-cream: #fffdfc;
+            
+            /* Extended palette */
+            --red-dark: #b53d28;
+            --red-light: #e8735a;
+            --navy-light: #456a73;
+            --sage-light: #9ab0b4;
+            
+            /* Neutrals */
+            --white: #FFFFFF;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-400: #9CA3AF;
+            --gray-500: #6B7280;
+            --gray-600: #4B5563;
+            --gray-700: #374151;
+            --gray-800: #1F2937;
+            
+            /* Status Colors */
+            --green-500: #10b981;
+            --green-100: #d1fae5;
+            --yellow-500: #f59e0b;
+            --yellow-100: #fef3c7;
+            --red-500: #ef4444;
+            --red-100: #fee2e2;
+            --blue-500: #3b82f6;
+            --blue-100: #dbeafe;
+            --purple-500: #8b5cf6;
+            --purple-100: #ede9fe;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow: 0 4px 15px rgba(0,0,0,0.08);
+            --shadow-lg: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--ignite-cream);
+            color: var(--gray-700);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: var(--ignite-navy);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 45px;
+            width: auto;
+        }
+
+        .back-link {
+            color: var(--gray-300);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--white);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 30px;
+        }
+
+        /* Tool Header */
+        .tool-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .tool-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--ignite-red) 0%, var(--ignite-orange) 100%);
+            color: var(--white);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .tool-header h1 {
+            font-family: 'Fraunces', serif;
+            font-size: 2.5rem;
+            color: var(--ignite-navy);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .tool-header p {
+            font-size: 1.1rem;
+            color: var(--gray-500);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Tabs */
+        .tabs-container {
+            margin-bottom: 30px;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            background: var(--white);
+            padding: 8px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 14px 24px;
+            border: none;
+            background: transparent;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--gray-500);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tab:hover {
+            color: var(--gray-700);
+            background: var(--gray-50);
+        }
+
+        .tab.active {
+            background: var(--ignite-navy);
+            color: var(--white);
+            box-shadow: 0 4px 12px rgba(53, 87, 95, 0.3);
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Calculator Layout */
+        .calc-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .calc-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Input Section */
+        .input-section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .section-title {
+            font-family: 'Fraunces', serif;
+            font-size: 1.2rem;
+            color: var(--ignite-navy);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--gray-700);
+            margin-bottom: 8px;
+        }
+
+        .input-group .hint {
+            font-size: 0.8rem;
+            color: var(--gray-400);
+            font-weight: 400;
+            margin-left: 5px;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--gray-800);
+            transition: all 0.2s;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: var(--ignite-orange);
+            box-shadow: 0 0 0 4px rgba(250, 162, 43, 0.15);
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        @media (max-width: 500px) {
+            .input-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Filing Status Select */
+        .filing-status-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .filing-option {
+            padding: 12px 16px;
+            border: 2px solid var(--gray-200);
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .filing-option:hover {
+            border-color: var(--gray-300);
+        }
+
+        .filing-option.selected {
+            border-color: var(--ignite-orange);
+            background: rgba(250, 162, 43, 0.1);
+            color: var(--ignite-navy);
+            font-weight: 600;
+        }
+
+        /* Results Section */
+        .results-section {
+            background: linear-gradient(135deg, var(--ignite-navy) 0%, var(--navy-light) 100%);
+            border-radius: 20px;
+            padding: 30px;
+            color: var(--white);
+        }
+
+        .results-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .results-header h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .results-header p {
+            font-size: 0.9rem;
+            color: var(--gray-300);
+        }
+
+        /* Big Number */
+        .quarterly-amount {
+            text-align: center;
+            padding: 25px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .quarterly-label {
+            font-size: 0.85rem;
+            color: var(--gray-300);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .quarterly-value {
+            font-family: 'Fraunces', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--ignite-yellow);
+        }
+
+        .quarterly-note {
+            font-size: 0.85rem;
+            color: var(--gray-300);
+            margin-top: 8px;
+        }
+
+        /* Tax Breakdown */
+        .tax-breakdown {
+            margin-bottom: 25px;
+        }
+
+        .breakdown-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--gray-300);
+        }
+
+        .breakdown-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.95rem;
+        }
+
+        .breakdown-row:last-child {
+            border-bottom: none;
+        }
+
+        .breakdown-row .label {
+            color: var(--gray-300);
+        }
+
+        .breakdown-row .value {
+            font-weight: 600;
+        }
+
+        .breakdown-row.total {
+            border-top: 2px solid rgba(255,255,255,0.2);
+            margin-top: 10px;
+            padding-top: 15px;
+        }
+
+        .breakdown-row.total .label,
+        .breakdown-row.total .value {
+            color: var(--white);
+            font-size: 1.1rem;
+        }
+
+        /* Due Dates */
+        .due-dates {
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .due-dates-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .due-date-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .due-date-item {
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .due-date-item.next {
+            background: var(--ignite-yellow);
+            color: var(--ignite-navy);
+        }
+
+        .due-date-quarter {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            opacity: 0.8;
+        }
+
+        .due-date-item.next .due-date-quarter {
+            opacity: 1;
+        }
+
+        .due-date-date {
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-top: 4px;
+        }
+
+        /* Oregon Box */
+        .oregon-info {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--ignite-orange);
+        }
+
+        .oregon-info h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.1rem;
+            color: var(--ignite-navy);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .oregon-info p {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .oregon-info a {
+            color: var(--ignite-red);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .oregon-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* Disclaimer */
+        .disclaimer {
+            background: var(--yellow-100);
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: #92400e;
+            display: flex;
+            gap: 12px;
+        }
+
+        .disclaimer-icon {
+            flex-shrink: 0;
+            font-size: 1.2rem;
+        }
+
+        /* Learn Tab Styles */
+        .learn-content-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .why-section {
+            background: linear-gradient(135deg, var(--ignite-navy) 0%, var(--navy-light) 100%);
+            border-radius: 20px;
+            padding: 35px 40px;
+            margin-bottom: 30px;
+            color: var(--white);
+        }
+
+        .why-section h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .why-section p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--gray-300);
+            margin-bottom: 15px;
+        }
+
+        .why-section strong {
+            color: var(--ignite-orange);
+        }
+
+        .why-callout {
+            background: rgba(255,255,255,0.1);
+            border-left: 3px solid var(--ignite-orange);
+            padding: 15px 20px;
+            margin-top: 20px;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .why-callout p {
+            color: var(--white);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* Concept Section */
+        .concept-section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .concept-section h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.4rem;
+            color: var(--ignite-navy);
+            margin-bottom: 25px;
+        }
+
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .concept-card {
+            background: var(--gray-50);
+            border-radius: 16px;
+            padding: 25px;
+            border-left: 4px solid var(--gray-300);
+        }
+
+        .concept-card.federal { border-left-color: var(--blue-500); }
+        .concept-card.state { border-left-color: var(--green-500); }
+        .concept-card.se { border-left-color: var(--ignite-orange); }
+
+        .concept-card h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.1rem;
+            color: var(--ignite-navy);
+            margin-bottom: 8px;
+        }
+
+        .concept-card p {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+
+        /* Timeline */
+        .timeline-section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .timeline-section h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.4rem;
+            color: var(--ignite-navy);
+            margin-bottom: 25px;
+        }
+
+        .timeline {
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--gray-200);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 55px;
+            padding-bottom: 30px;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 10px;
+            top: 0;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--ignite-orange);
+            border: 4px solid var(--white);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .timeline-item h4 {
+            font-size: 1rem;
+            color: var(--ignite-navy);
+            margin-bottom: 5px;
+        }
+
+        .timeline-item .date {
+            font-size: 0.85rem;
+            color: var(--ignite-red);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .timeline-item p {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
+
+        /* Pro Tips */
+        .pro-tips {
+            background: linear-gradient(135deg, var(--ignite-cream) 0%, #fff 100%);
+            border: 2px solid var(--ignite-yellow);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .pro-tips h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.2rem;
+            color: var(--ignite-navy);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pro-tips h3 .badge {
+            background: var(--ignite-yellow);
+            color: var(--ignite-navy);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.65rem;
+            font-family: 'DM Sans', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .pro-tips ul {
+            list-style: none;
+        }
+
+        .pro-tips li {
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+            font-size: 0.9rem;
+            color: var(--gray-700);
+            line-height: 1.6;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .pro-tips li:last-child {
+            border-bottom: none;
+        }
+
+        .pro-tips li::before {
+            content: '💡';
+            position: absolute;
+            left: 0;
+        }
+
+        .pro-tips li strong {
+            color: var(--ignite-navy);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 30px 30px;
+            border-top: 1px solid var(--gray-200);
+            margin-top: 50px;
+        }
+
+        .footer-brand {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+            margin-bottom: 8px;
+        }
+
+        .footer-brand a {
+            color: var(--ignite-navy);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer-copyright {
+            font-size: 0.75rem;
+            color: var(--gray-400);
+        }
+
+        .footer-copyright .divider {
+            margin: 0 8px;
+            color: var(--gray-300);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo-container">
+            <img src="YOUR-LOGO-URL-HERE" alt="Ignite Positive Changes" class="logo-img">
+        </div>
+        <a href="javascript:history.back()" class="back-link">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Back to Toolkit
+        </a>
+    </header>
+
+    <div class="container">
+        <!-- Tool Header -->
+        <div class="tool-header">
+            <div class="tool-badge">Calculator</div>
+            <h1>Quarterly Tax Estimator</h1>
+            <p>Estimate your quarterly tax payments to avoid penalties and year-end surprises.</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs-container">
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('calculator')">
+                    <span>🧮</span>
+                    Calculator
+                </button>
+                <button class="tab" onclick="switchTab('learn')">
+                    <span>📚</span>
+                    Learn
+                </button>
+            </div>
+        </div>
+
+        <!-- Calculator Tab -->
+        <div id="calculator-tab" class="tab-content active">
+            
+            <div class="calc-layout">
+                <!-- Input Section -->
+                <div class="input-section">
+                    <h2 class="section-title">📊 Your Business Numbers</h2>
+
+                    <div class="input-group">
+                        <label>Expected Annual Revenue <span class="hint">(gross income)</span></label>
+                        <input type="text" id="annualRevenue" placeholder="$75,000" oninput="formatAmount(this); calculate()">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Expected Annual Expenses <span class="hint">(deductible)</span></label>
+                        <input type="text" id="annualExpenses" placeholder="$25,000" oninput="formatAmount(this); calculate()">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Other Income <span class="hint">(W-2, spouse, investments)</span></label>
+                        <input type="text" id="otherIncome" placeholder="$0" oninput="formatAmount(this); calculate()">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Filing Status</label>
+                        <div class="filing-status-group">
+                            <div class="filing-option selected" onclick="selectFiling(this, 'single')">Single</div>
+                            <div class="filing-option" onclick="selectFiling(this, 'married')">Married Filing Jointly</div>
+                            <div class="filing-option" onclick="selectFiling(this, 'head')">Head of Household</div>
+                            <div class="filing-option" onclick="selectFiling(this, 'separate')">Married Separate</div>
+                        </div>
+                    </div>
+
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>State <span class="hint">(for state taxes)</span></label>
+                            <select id="stateSelect" onchange="calculate()">
+                                <option value="OR" selected>Oregon</option>
+                                <option value="WA">Washington (no income tax)</option>
+                                <option value="CA">California</option>
+                                <option value="other">Other State</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Already Withheld <span class="hint">(YTD from W-2s)</span></label>
+                            <input type="text" id="withheld" placeholder="$0" oninput="formatAmount(this); calculate()">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div class="results-section">
+                    <div class="results-header">
+                        <h2>💰 Your Estimated Taxes</h2>
+                        <p>Based on your projected income</p>
+                    </div>
+
+                    <div class="quarterly-amount">
+                        <div class="quarterly-label">Pay Each Quarter</div>
+                        <div class="quarterly-value" id="quarterlyPayment">$0</div>
+                        <div class="quarterly-note">Set aside <span id="monthlySetAside">$0</span>/month</div>
+                    </div>
+
+                    <div class="tax-breakdown">
+                        <div class="breakdown-title">Annual Tax Breakdown</div>
+                        <div class="breakdown-row">
+                            <span class="label">Net Self-Employment Income</span>
+                            <span class="value" id="netIncome">$0</span>
+                        </div>
+                        <div class="breakdown-row">
+                            <span class="label">Federal Income Tax</span>
+                            <span class="value" id="federalTax">$0</span>
+                        </div>
+                        <div class="breakdown-row">
+                            <span class="label">Self-Employment Tax (15.3%)</span>
+                            <span class="value" id="seTax">$0</span>
+                        </div>
+                        <div class="breakdown-row">
+                            <span class="label">State Income Tax</span>
+                            <span class="value" id="stateTax">$0</span>
+                        </div>
+                        <div class="breakdown-row">
+                            <span class="label">Less: Already Withheld</span>
+                            <span class="value" id="withheldAmount">-$0</span>
+                        </div>
+                        <div class="breakdown-row total">
+                            <span class="label">Total Tax Due</span>
+                            <span class="value" id="totalTax">$0</span>
+                        </div>
+                    </div>
+
+                    <div class="due-dates">
+                        <div class="due-dates-title">📅 2025 Due Dates</div>
+                        <div class="due-date-grid">
+                            <div class="due-date-item" id="q1Due">
+                                <div class="due-date-quarter">Q1 (Jan-Mar)</div>
+                                <div class="due-date-date">Apr 15, 2025</div>
+                            </div>
+                            <div class="due-date-item" id="q2Due">
+                                <div class="due-date-quarter">Q2 (Apr-May)</div>
+                                <div class="due-date-date">Jun 16, 2025</div>
+                            </div>
+                            <div class="due-date-item" id="q3Due">
+                                <div class="due-date-quarter">Q3 (Jun-Aug)</div>
+                                <div class="due-date-date">Sep 15, 2025</div>
+                            </div>
+                            <div class="due-date-item" id="q4Due">
+                                <div class="due-date-quarter">Q4 (Sep-Dec)</div>
+                                <div class="due-date-date">Jan 15, 2026</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Oregon Info -->
+            <div class="oregon-info">
+                <h3>🌲 Oregon-Specific Info</h3>
+                <p><strong>Oregon Income Tax:</strong> Progressive rates from 4.75% to 9.9%. Most self-employed fall in the 8.75% or 9.9% bracket.</p>
+                <p><strong>No Sales Tax:</strong> Oregon has no sales tax, so you don't need to collect or remit it.</p>
+                <p><strong>CAT Tax:</strong> If your business exceeds $1 million in commercial activity, you may owe Corporate Activity Tax. <a href="https://www.oregon.gov/dor/programs/businesses/pages/corporate-activity-tax.aspx" target="_blank">Learn more →</a></p>
+                <p><strong>Pay Online:</strong> <a href="https://revenueonline.dor.oregon.gov/" target="_blank">Oregon Revenue Online →</a></p>
+            </div>
+
+            <!-- Disclaimer -->
+            <div class="disclaimer">
+                <div class="disclaimer-icon">⚠️</div>
+                <div>
+                    <strong>This is an estimate only.</strong> Actual taxes depend on many factors including deductions, credits, and your specific situation. Consult a CPA or tax professional for personalized advice. This calculator uses simplified 2024 brackets and may not reflect all tax law changes.
+                </div>
+            </div>
+        </div>
+
+        <!-- Learn Tab -->
+        <div id="learn-tab" class="tab-content">
+            <div class="learn-content-wrapper">
+                
+                <!-- Why This Matters -->
+                <div class="why-section">
+                    <h2>💰 Why Pay Quarterly Taxes?</h2>
+                    <p><strong>The IRS expects payment as you earn.</strong> Unlike W-2 employees who have taxes withheld from every paycheck, self-employed people must pay estimated taxes four times per year.</p>
+                    <p>Skip these payments and you'll face underpayment penalties — plus a painful lump sum bill in April that can wreck your cash flow.</p>
+                    <div class="why-callout">
+                        <p>📊 <strong>The safe harbor rule:</strong> Pay at least 100% of last year's tax liability (110% if income over $150K) through quarterly payments to avoid penalties — even if you end up owing more.</p>
+                    </div>
+                </div>
+
+                <!-- Tax Types -->
+                <div class="concept-section">
+                    <h2>📋 Taxes You Owe as Self-Employed</h2>
+                    <div class="concept-grid">
+                        <div class="concept-card federal">
+                            <h3>Federal Income Tax</h3>
+                            <p>Progressive tax on your net profit (revenue minus expenses). Rates range from 10% to 37% based on income brackets.</p>
+                        </div>
+                        <div class="concept-card se">
+                            <h3>Self-Employment Tax</h3>
+                            <p>15.3% on net earnings: 12.4% for Social Security + 2.9% for Medicare. This replaces the FICA taxes employees split with employers.</p>
+                        </div>
+                        <div class="concept-card state">
+                            <h3>State Income Tax</h3>
+                            <p>Varies by state. Oregon charges 4.75-9.9%. Washington and Nevada have no state income tax.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline -->
+                <div class="timeline-section">
+                    <h2>📅 Quarterly Payment Schedule</h2>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <h4>Q1 Payment</h4>
+                            <div class="date">Due April 15</div>
+                            <p>Covers income earned January 1 – March 31. Filed with your annual return if you're also filing by this date.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <h4>Q2 Payment</h4>
+                            <div class="date">Due June 15</div>
+                            <p>Covers income earned April 1 – May 31. Note: This is only a 2-month quarter!</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <h4>Q3 Payment</h4>
+                            <div class="date">Due September 15</div>
+                            <p>Covers income earned June 1 – August 31. A 3-month quarter.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <h4>Q4 Payment</h4>
+                            <div class="date">Due January 15 (next year)</div>
+                            <p>Covers income earned September 1 – December 31. A 4-month quarter.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pro Tips -->
+                <div class="pro-tips">
+                    <h3>💼 Pro Tips <span class="badge">From the Field</span></h3>
+                    <ul>
+                        <li><strong>Set aside 25-30% of every payment you receive.</strong> Transfer it immediately to a separate "tax savings" account. Don't touch it.</li>
+                        <li><strong>Use last year as your baseline.</strong> If your income is similar, just divide last year's total tax by 4 for each quarterly payment.</li>
+                        <li><strong>Don't stress exact amounts.</strong> Quarterly estimates don't have to be perfect. You'll true up when you file your annual return.</li>
+                        <li><strong>Pay online with IRS Direct Pay.</strong> Free, instant, no account needed. <a href="https://www.irs.gov/payments/direct-pay" target="_blank">irs.gov/payments/direct-pay</a></li>
+                        <li><strong>Track deductible expenses obsessively.</strong> Every deduction reduces your taxable income. Home office, mileage, software, supplies — it adds up.</li>
+                        <li><strong>Consider an S-Corp at higher income.</strong> Once you're netting $50K+, S-Corp election can save significant self-employment tax. Talk to a CPA.</li>
+                        <li><strong>State payments are separate.</strong> Federal quarterlies go to IRS. State payments go to your state revenue department (Oregon Revenue Online for OR).</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-brand">
+            Part of the <a href="#">Ignite Positive Changes Business Toolkit</a>
+        </div>
+        <div class="footer-copyright">
+            © 2025 <a href="#">Discover Your Success with Alayna Marie</a>
+            <span class="divider">|</span>
+            Built for Ignite Positive Changes Fractional
+        </div>
+    </footer>
+
+    <script>
+        let filingStatus = 'single';
+
+        // 2024 Federal Tax Brackets (simplified)
+        const federalBrackets = {
+            single: [
+                { min: 0, max: 11600, rate: 0.10 },
+                { min: 11600, max: 47150, rate: 0.12 },
+                { min: 47150, max: 100525, rate: 0.22 },
+                { min: 100525, max: 191950, rate: 0.24 },
+                { min: 191950, max: 243725, rate: 0.32 },
+                { min: 243725, max: 609350, rate: 0.35 },
+                { min: 609350, max: Infinity, rate: 0.37 }
+            ],
+            married: [
+                { min: 0, max: 23200, rate: 0.10 },
+                { min: 23200, max: 94300, rate: 0.12 },
+                { min: 94300, max: 201050, rate: 0.22 },
+                { min: 201050, max: 383900, rate: 0.24 },
+                { min: 383900, max: 487450, rate: 0.32 },
+                { min: 487450, max: 731200, rate: 0.35 },
+                { min: 731200, max: Infinity, rate: 0.37 }
+            ],
+            head: [
+                { min: 0, max: 16550, rate: 0.10 },
+                { min: 16550, max: 63100, rate: 0.12 },
+                { min: 63100, max: 100500, rate: 0.22 },
+                { min: 100500, max: 191950, rate: 0.24 },
+                { min: 191950, max: 243700, rate: 0.32 },
+                { min: 243700, max: 609350, rate: 0.35 },
+                { min: 609350, max: Infinity, rate: 0.37 }
+            ],
+            separate: [
+                { min: 0, max: 11600, rate: 0.10 },
+                { min: 11600, max: 47150, rate: 0.12 },
+                { min: 47150, max: 100525, rate: 0.22 },
+                { min: 100525, max: 191950, rate: 0.24 },
+                { min: 191950, max: 243725, rate: 0.32 },
+                { min: 243725, max: 365600, rate: 0.35 },
+                { min: 365600, max: Infinity, rate: 0.37 }
+            ]
+        };
+
+        // Standard deductions 2024
+        const standardDeductions = {
+            single: 14600,
+            married: 29200,
+            head: 21900,
+            separate: 14600
+        };
+
+        // State tax rates (simplified)
+        const stateRates = {
+            OR: 0.09, // Oregon ~9% average for self-employed
+            WA: 0,     // No income tax
+            CA: 0.093, // California ~9.3%
+            other: 0.05 // Generic estimate
+        };
+
+        function formatAmount(input) {
+            let value = input.value.replace(/[^0-9.]/g, '');
+            if (value) {
+                const num = parseFloat(value);
+                if (!isNaN(num)) {
+                    input.value = '$' + num.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+                }
+            }
+        }
+
+        function parseAmount(str) {
+            if (!str) return 0;
+            return parseFloat(str.replace(/[^0-9.]/g, '')) || 0;
+        }
+
+        function formatMoney(num) {
+            return '$' + Math.round(num).toLocaleString('en-US');
+        }
+
+        function selectFiling(element, status) {
+            document.querySelectorAll('.filing-option').forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            filingStatus = status;
+            calculate();
+        }
+
+        function calculateFederalTax(taxableIncome) {
+            const brackets = federalBrackets[filingStatus];
+            let tax = 0;
+            let remaining = taxableIncome;
+
+            for (const bracket of brackets) {
+                if (remaining <= 0) break;
+                const taxableInBracket = Math.min(remaining, bracket.max - bracket.min);
+                tax += taxableInBracket * bracket.rate;
+                remaining -= taxableInBracket;
+            }
+
+            return tax;
+        }
+
+        function calculate() {
+            // Get inputs
+            const revenue = parseAmount(document.getElementById('annualRevenue').value);
+            const expenses = parseAmount(document.getElementById('annualExpenses').value);
+            const otherIncome = parseAmount(document.getElementById('otherIncome').value);
+            const withheld = parseAmount(document.getElementById('withheld').value);
+            const state = document.getElementById('stateSelect').value;
+
+            // Calculate net self-employment income
+            const netSEIncome = Math.max(0, revenue - expenses);
+
+            // Self-employment tax (15.3% on 92.35% of net SE income)
+            const seTaxableIncome = netSEIncome * 0.9235;
+            const socialSecurityTax = Math.min(seTaxableIncome, 168600) * 0.124; // 2024 SS wage base
+            const medicareTax = seTaxableIncome * 0.029;
+            const seTax = socialSecurityTax + medicareTax;
+
+            // Deduction for half of SE tax
+            const seDeduction = seTax / 2;
+
+            // Total income for federal tax
+            const totalIncome = netSEIncome + otherIncome;
+
+            // Taxable income (after standard deduction and SE deduction)
+            const standardDed = standardDeductions[filingStatus];
+            const taxableIncome = Math.max(0, totalIncome - standardDed - seDeduction);
+
+            // Federal income tax
+            const federalTax = calculateFederalTax(taxableIncome);
+
+            // State income tax
+            const stateRate = stateRates[state];
+            const stateTax = taxableIncome * stateRate;
+
+            // Total tax
+            const totalTaxBeforeWithholding = federalTax + seTax + stateTax;
+            const totalTaxDue = Math.max(0, totalTaxBeforeWithholding - withheld);
+
+            // Quarterly payment
+            const quarterlyPayment = totalTaxDue / 4;
+            const monthlySetAside = totalTaxDue / 12;
+
+            // Update display
+            document.getElementById('netIncome').textContent = formatMoney(netSEIncome);
+            document.getElementById('federalTax').textContent = formatMoney(federalTax);
+            document.getElementById('seTax').textContent = formatMoney(seTax);
+            document.getElementById('stateTax').textContent = formatMoney(stateTax);
+            document.getElementById('withheldAmount').textContent = '-' + formatMoney(withheld);
+            document.getElementById('totalTax').textContent = formatMoney(totalTaxDue);
+            document.getElementById('quarterlyPayment').textContent = formatMoney(quarterlyPayment);
+            document.getElementById('monthlySetAside').textContent = formatMoney(monthlySetAside);
+
+            // Highlight next due date
+            highlightNextDueDate();
+        }
+
+        function highlightNextDueDate() {
+            const today = new Date();
+            const dueDates = [
+                { id: 'q1Due', date: new Date(2025, 3, 15) },
+                { id: 'q2Due', date: new Date(2025, 5, 16) },
+                { id: 'q3Due', date: new Date(2025, 8, 15) },
+                { id: 'q4Due', date: new Date(2026, 0, 15) }
+            ];
+
+            // Remove all 'next' classes
+            dueDates.forEach(d => document.getElementById(d.id).classList.remove('next'));
+
+            // Find next due date
+            for (const d of dueDates) {
+                if (d.date >= today) {
+                    document.getElementById(d.id).classList.add('next');
+                    break;
+                }
+            }
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+            
+            const tabs = document.querySelectorAll('.tab');
+            if (tabName === 'calculator') {
+                tabs[0].classList.add('active');
+            } else {
+                tabs[1].classList.add('active');
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            calculate();
+        });
+    </script>
+</body>
+</html>
